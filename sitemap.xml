@@ -236,6 +236,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://evidencetrading.com/tradezella-alternative.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://evidencetrading.com/evidence-vs-tradersync.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -262,6 +267,36 @@
   </url>
   <url>
     <loc>https://evidencetrading.com/prop-firm-drawdown-calculator.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evidencetrading.com/prop-firm-eval-calculator.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evidencetrading.com/academy/guides.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evidencetrading.com/academy/guide-how-to-pass-a-prop-firm-evaluation.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evidencetrading.com/academy/guide-trailing-drawdown-explained.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evidencetrading.com/academy/guide-how-many-futures-contracts-should-i-trade.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evidencetrading.com/academy/guide-how-to-keep-a-trading-journal.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

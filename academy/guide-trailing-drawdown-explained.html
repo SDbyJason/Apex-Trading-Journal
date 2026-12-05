@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trailing drawdown explained: intraday, end of day and static | Evidence Trading</title>
+<meta name="description" content="Trailing drawdown explained with examples: how intraday and end-of-day trailing drawdowns move, why open profit can cost you room, and when the drawdown stops trailing.">
+<link rel="canonical" href="https://evidencetrading.com/academy/guide-trailing-drawdown-explained.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Evidence Trading">
+<meta property="og:url" content="https://evidencetrading.com/academy/guide-trailing-drawdown-explained.html">
+<meta property="og:title" content="Trailing drawdown explained: intraday, end of day and static | Evidence Trading">
+<meta property="og:description" content="Trailing drawdown explained with examples: how intraday and end-of-day trailing drawdowns move, why open profit can cost you room, and when the drawdown stops trailing.">
+<meta property="og:image" content="https://evidencetrading.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://evidencetrading.com/favicon.ico" sizes="any">
+<style>:root{--bg:#080a0e;--layer:#0e1116;--rim:#1e232c;--ink:#e8eaee;--ink2:#b8bec9;--ink3:#7c8492;
+      --gold:#c9a84c;--gold-line:rgba(201,168,76,.35);--profit:#3ecf8e;--loss:#f0636a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);
+     font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     -webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;
+     padding:18px 20px;max-width:1100px;margin:0 auto;border-bottom:1px solid var(--rim)}
+header.site .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;
+     font-size:13px;color:var(--ink);text-transform:uppercase}
+header.site .brand span{color:var(--gold)}
+/* Dasselbe Markenzeichen wie in der App und auf den uebrigen Seiten. Inline,
+   weil diese Seiten eigenstaendig sind und den Sprite der App nicht sehen. */
+header.site .brand svg{width:26px;height:26px;border-radius:7px;display:block;flex:none}
+header.site nav a{font-size:13px;margin-left:18px;color:var(--ink3)}
+header.site nav a:hover{color:var(--ink)}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;color:var(--ink);margin:12px 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;color:var(--ink);margin:36px 0 10px}
+.lede{font-size:17px;color:var(--ink3);margin:0 0 6px}
+.meta{font-size:12.5px;color:var(--ink3);margin:14px 0 30px;padding-bottom:20px;border-bottom:1px solid var(--rim)}
+.pill{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+      color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:3px 10px;margin-right:8px}
+article p{margin:0 0 18px}
+.box{border:1px solid var(--rim);border-radius:14px;padding:18px 20px;margin:26px 0;background:var(--layer)}
+.box h3{margin:0 0 10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.box.warn h3{color:var(--loss)}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:6px 0}
+.cta{border:1px solid var(--gold-line);background:rgba(201,168,76,.05);border-radius:14px;padding:20px 22px;margin:34px 0 10px}
+.cta h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.cta p{margin:0 0 14px;font-size:14px;color:var(--ink3)}
+.btn{display:inline-block;background:var(--gold);color:#0b0c0f;font-weight:700;font-size:14px;
+     border-radius:10px;padding:11px 20px;text-decoration:none}
+.btn:hover{text-decoration:none;opacity:.9}
+.qa{border-top:1px solid var(--rim);padding:16px 0}
+.qa .q{color:var(--ink);font-weight:600;margin-bottom:6px}
+.qa .a{font-size:14px}
+.qa .a b{color:var(--profit)}
+nav.chapters{margin:0;padding:0;list-style:none}
+.chap{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--rim);align-items:baseline}
+.chap .n{color:var(--ink3);font-size:13px;min-width:22px}
+.chap .t{color:var(--ink);font-weight:600}
+.chap .m{font-size:12.5px;color:var(--ink3)}
+.course-card{display:block;border:1px solid var(--rim);border-radius:15px;padding:19px 21px;margin:14px 0;background:var(--layer)}
+.course-card:hover{border-color:var(--gold-line);text-decoration:none}
+.course-card .t{color:var(--ink);font-weight:700;font-size:17px;margin:6px 0 6px}
+.course-card .d{font-size:14px;color:var(--ink3)}
+.updown{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rim);font-size:14px}
+footer.site{border-top:1px solid var(--rim);margin-top:60px;padding:24px 20px;font-size:12.5px;color:var(--ink3)}
+footer.site .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:520px){header.site{flex-direction:column;align-items:flex-start;gap:8px}header.site nav a{margin:0 16px 0 0}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Trailing drawdown explained: intraday, end of day and static", "description": "Trailing drawdown explained with examples: how intraday and end-of-day trailing drawdowns move, why open profit can cost you room, and when the drawdown stops trailing.", "articleSection": "Guides", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Evidence Trading", "url": "https://evidencetrading.com/"}, "mainEntityOfPage": "https://evidencetrading.com/academy/guide-trailing-drawdown-explained.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "You are at $50,000, a trade runs $800 into profit and closes at break-even. What happens on an intraday trailing account?", "acceptedAnswer": {"@type": "Answer", "text": "The fail line moves up by $800, so you lose $800 of room even though the trade closed flat."}}, {"@type": "Question", "name": "What changes when the drawdown stops trailing?", "acceptedAnswer": {"@type": "Answer", "text": "The fail line stays where it is from then on, like a static drawdown."}}]}]}</script>
+<style>article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rim)}article th{color:var(--ink)}</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://evidencetrading.com/"><svg viewBox="0 0 512 512" role="img" aria-label="Evidence Trading"><defs><linearGradient id="etG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E894"/><stop offset=".42" stop-color="#E8C24A"/><stop offset="1" stop-color="#AE801A"/></linearGradient><radialGradient id="etS" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFF8DE" stop-opacity=".72"/><stop offset="1" stop-color="#FFF0BE" stop-opacity="0"/></radialGradient><clipPath id="etM"><rect x="98" y="112" width="287" height="84" rx="25"/><rect x="175" y="112" width="91" height="329" rx="25"/><rect x="175" y="231" width="189" height="77" rx="25"/><rect x="175" y="357" width="189" height="84" rx="25"/></clipPath></defs><rect width="512" height="512" rx="118" fill="#131313"/><rect x="9" y="9" width="494" height="494" rx="110" fill="none" stroke="#8C7220" stroke-width="18"/><g clip-path="url(#etM)"><rect x="98" y="112" width="287" height="84" rx="25" fill="url(#etG)"/><rect x="175" y="112" width="91" height="329" rx="25" fill="url(#etG)"/><rect x="175" y="231" width="189" height="77" rx="25" fill="url(#etG)"/><rect x="175" y="357" width="189" height="84" rx="25" fill="url(#etG)"/><circle cx="347" cy="147" r="77" fill="url(#etS)"/></g></svg><span class="brand-t">Evidence <span>Trading</span></span></a>
+  <nav>
+    <a href="/academy/">Academy</a>
+    <a href="https://evidencetrading.com/">The app</a>
+  </nav>
+</header>
+<div class="wrap">
+<article>
+  <div class="eyebrow">Guides · 2 of 4</div>
+  <h1>Trailing drawdown explained: intraday, end of day and static</h1>
+  <div class="meta"><span class="pill">Guide</span>6 min read · part of <a href="/academy/guides.html">Practical guides</a></div>
+  <p>The trailing drawdown is the rule that ends most prop firm accounts, and it is also the one most traders misunderstand. It is not a fixed amount you may lose. It is a line that follows your best balance upwards and never comes back down.</p>
+<h2>The three types</h2>
+<p><b>Static drawdown</b> is the simple one. On a $50,000 account with a $2,500 drawdown, the account fails at $47,500. That line never moves, however well you trade.</p>
+<p><b>End-of-day trailing</b> moves the line up with your closing balance. Close the day at $51,000 and the fail line becomes $48,500. What happens during the day does not move it, only where you finish.</p>
+<p><b>Intraday trailing</b> moves the line with your highest balance at any moment, including open profit. This is the dangerous one. Say you are at $50,000 and a trade runs $800 into profit before reversing to break-even. You made nothing, but the fail line has moved from $47,500 to $48,300. You lost $800 of room on a trade that closed flat.</p>
+<h2>Why intraday trailing punishes letting winners run</h2>
+<p>With intraday trailing, every dollar of open profit you give back is a dollar of room you lose for good. That is why traders on these accounts often take partial profits or move their stop up faster than they would on their own money. It is not that the trade idea changed. The rule changed what giving back profit costs.</p>
+<h2>When the trailing stops</h2>
+<p>Many firms stop trailing once the fail line reaches a set level, often the starting balance. After that the drawdown behaves like a static one. Check your firm's current rules page for this level, because it changes how much room you have once you are in profit. Rules differ by firm and change over time, so always use the exact numbers from your own account.</p>
+<h2>Check your room in seconds</h2>
+<p>The <a href="/prop-firm-drawdown-calculator.html">prop firm drawdown calculator</a> shows where your account fails, how much room you have left today, and the position size that keeps you inside both limits.</p>
+  <div class="box"><h3>What to take away</h3><ul><li>A trailing drawdown follows your best balance and never moves back down.</li><li>Intraday trailing counts open profit, so giving back a winner costs room.</li><li>Many firms stop trailing at a set level, often the starting balance.</li></ul></div>
+  <div class="box warn"><h3>Where it goes wrong</h3><ul><li>Treating a trailing drawdown as a fixed amount you may lose.</li><li>Letting large open profits reverse on an intraday trailing account.</li><li>Using old rule values instead of the firm's current rules page.</li></ul></div>
+  <div class="cta"><h3>Your own numbers instead of examples</h3><p>Evidence imports your trades from MT5, cTrader and prop accounts, tracks your drawdown and daily limit live, and shows which setups, hours and habits make or cost you money.</p><a class="btn" href="https://evidencetrading.com/?utm_source=academy&amp;utm_medium=organic&amp;utm_campaign=guide-trailing-drawdown-explained">Open the free plan →</a></div>
+  <h2>Quick check</h2>
+  <div class="qa"><div class="q">You are at $50,000, a trade runs $800 into profit and closes at break-even. What happens on an intraday trailing account?</div><div class="a">The fail line moves up by $800, so you lose $800 of room even though the trade closed flat.</div></div><div class="qa"><div class="q">What changes when the drawdown stops trailing?</div><div class="a">The fail line stays where it is from then on, like a static drawdown.</div></div>
+  <div class="updown"><span><a href="/academy/guide-how-to-pass-a-prop-firm-evaluation.html">← How to pass a prop firm evaluation: the arithmetic behind it</a></span><span><a href="/academy/guide-how-many-futures-contracts-should-i-trade.html">How many ES, NQ or MNQ contracts should I trade? →</a></span></div>
+</article>
+</div>
+<footer class="site"><div class="in">
+  <span>© Evidence Trading — a trading journal that fills itself.</span>
+  <span><a href="https://evidencetrading.com/">evidencetrading.com</a></span>
+</div></footer>
+</body>
+</html>

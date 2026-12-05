@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to pass a prop firm evaluation: the arithmetic behind it | Evidence Trading</title>
+<meta name="description" content="How to pass a prop firm challenge or combine: why the drawdown matters more than the target, how to size for the rules, and how to know your odds before you pay the fee.">
+<link rel="canonical" href="https://evidencetrading.com/academy/guide-how-to-pass-a-prop-firm-evaluation.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Evidence Trading">
+<meta property="og:url" content="https://evidencetrading.com/academy/guide-how-to-pass-a-prop-firm-evaluation.html">
+<meta property="og:title" content="How to pass a prop firm evaluation: the arithmetic behind it | Evidence Trading">
+<meta property="og:description" content="How to pass a prop firm challenge or combine: why the drawdown matters more than the target, how to size for the rules, and how to know your odds before you pay the fee.">
+<meta property="og:image" content="https://evidencetrading.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://evidencetrading.com/favicon.ico" sizes="any">
+<style>:root{--bg:#080a0e;--layer:#0e1116;--rim:#1e232c;--ink:#e8eaee;--ink2:#b8bec9;--ink3:#7c8492;
+      --gold:#c9a84c;--gold-line:rgba(201,168,76,.35);--profit:#3ecf8e;--loss:#f0636a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);
+     font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     -webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;
+     padding:18px 20px;max-width:1100px;margin:0 auto;border-bottom:1px solid var(--rim)}
+header.site .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;
+     font-size:13px;color:var(--ink);text-transform:uppercase}
+header.site .brand span{color:var(--gold)}
+/* Dasselbe Markenzeichen wie in der App und auf den uebrigen Seiten. Inline,
+   weil diese Seiten eigenstaendig sind und den Sprite der App nicht sehen. */
+header.site .brand svg{width:26px;height:26px;border-radius:7px;display:block;flex:none}
+header.site nav a{font-size:13px;margin-left:18px;color:var(--ink3)}
+header.site nav a:hover{color:var(--ink)}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;color:var(--ink);margin:12px 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;color:var(--ink);margin:36px 0 10px}
+.lede{font-size:17px;color:var(--ink3);margin:0 0 6px}
+.meta{font-size:12.5px;color:var(--ink3);margin:14px 0 30px;padding-bottom:20px;border-bottom:1px solid var(--rim)}
+.pill{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+      color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:3px 10px;margin-right:8px}
+article p{margin:0 0 18px}
+.box{border:1px solid var(--rim);border-radius:14px;padding:18px 20px;margin:26px 0;background:var(--layer)}
+.box h3{margin:0 0 10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.box.warn h3{color:var(--loss)}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:6px 0}
+.cta{border:1px solid var(--gold-line);background:rgba(201,168,76,.05);border-radius:14px;padding:20px 22px;margin:34px 0 10px}
+.cta h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.cta p{margin:0 0 14px;font-size:14px;color:var(--ink3)}
+.btn{display:inline-block;background:var(--gold);color:#0b0c0f;font-weight:700;font-size:14px;
+     border-radius:10px;padding:11px 20px;text-decoration:none}
+.btn:hover{text-decoration:none;opacity:.9}
+.qa{border-top:1px solid var(--rim);padding:16px 0}
+.qa .q{color:var(--ink);font-weight:600;margin-bottom:6px}
+.qa .a{font-size:14px}
+.qa .a b{color:var(--profit)}
+nav.chapters{margin:0;padding:0;list-style:none}
+.chap{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--rim);align-items:baseline}
+.chap .n{color:var(--ink3);font-size:13px;min-width:22px}
+.chap .t{color:var(--ink);font-weight:600}
+.chap .m{font-size:12.5px;color:var(--ink3)}
+.course-card{display:block;border:1px solid var(--rim);border-radius:15px;padding:19px 21px;margin:14px 0;background:var(--layer)}
+.course-card:hover{border-color:var(--gold-line);text-decoration:none}
+.course-card .t{color:var(--ink);font-weight:700;font-size:17px;margin:6px 0 6px}
+.course-card .d{font-size:14px;color:var(--ink3)}
+.updown{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rim);font-size:14px}
+footer.site{border-top:1px solid var(--rim);margin-top:60px;padding:24px 20px;font-size:12.5px;color:var(--ink3)}
+footer.site .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:520px){header.site{flex-direction:column;align-items:flex-start;gap:8px}header.site nav a{margin:0 16px 0 0}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to pass a prop firm evaluation: the arithmetic behind it", "description": "How to pass a prop firm challenge or combine: why the drawdown matters more than the target, how to size for the rules, and how to know your odds before you pay the fee.", "articleSection": "Guides", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Evidence Trading", "url": "https://evidencetrading.com/"}, "mainEntityOfPage": "https://evidencetrading.com/academy/guide-how-to-pass-a-prop-firm-evaluation.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should you size an evaluation account from?", "acceptedAnswer": {"@type": "Answer", "text": "The room before the max drawdown, so that a normal losing streak cannot fail the account."}}, {"@type": "Question", "name": "What does a negative expected value per trade mean for an evaluation?", "acceptedAnswer": {"@type": "Answer", "text": "More trades move you towards the drawdown on average, so passing depends on luck."}}]}]}</script>
+<style>article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}article th,article td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rim)}article th{color:var(--ink)}</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://evidencetrading.com/"><svg viewBox="0 0 512 512" role="img" aria-label="Evidence Trading"><defs><linearGradient id="etG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E894"/><stop offset=".42" stop-color="#E8C24A"/><stop offset="1" stop-color="#AE801A"/></linearGradient><radialGradient id="etS" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFF8DE" stop-opacity=".72"/><stop offset="1" stop-color="#FFF0BE" stop-opacity="0"/></radialGradient><clipPath id="etM"><rect x="98" y="112" width="287" height="84" rx="25"/><rect x="175" y="112" width="91" height="329" rx="25"/><rect x="175" y="231" width="189" height="77" rx="25"/><rect x="175" y="357" width="189" height="84" rx="25"/></clipPath></defs><rect width="512" height="512" rx="118" fill="#131313"/><rect x="9" y="9" width="494" height="494" rx="110" fill="none" stroke="#8C7220" stroke-width="18"/><g clip-path="url(#etM)"><rect x="98" y="112" width="287" height="84" rx="25" fill="url(#etG)"/><rect x="175" y="112" width="91" height="329" rx="25" fill="url(#etG)"/><rect x="175" y="231" width="189" height="77" rx="25" fill="url(#etG)"/><rect x="175" y="357" width="189" height="84" rx="25" fill="url(#etG)"/><circle cx="347" cy="147" r="77" fill="url(#etS)"/></g></svg><span class="brand-t">Evidence <span>Trading</span></span></a>
+  <nav>
+    <a href="/academy/">Academy</a>
+    <a href="https://evidencetrading.com/">The app</a>
+  </nav>
+</header>
+<div class="wrap">
+<article>
+  <div class="eyebrow">Guides · 1 of 4</div>
+  <h1>How to pass a prop firm evaluation: the arithmetic behind it</h1>
+  <div class="meta"><span class="pill">Guide</span>7 min read · part of <a href="/academy/guides.html">Practical guides</a></div>
+  <p>Most traders fail a prop firm evaluation for the same reason, and it is not a lack of setups. They treat the profit target as the goal and the drawdown as a detail. The firm sees it the other way round. The target is something you reach eventually if your trading has an edge. The drawdown is something you can hit in one bad morning.</p>
+<h2>Start from the drawdown, not the target</h2>
+<p>Write down three numbers before your first trade: the room you have before the max drawdown, the daily loss limit, and the profit target. Then ask one question. How many full losses in a row can I take before the account fails? If the answer is three or four, your position size is too big, however good your setups are. Losing streaks of five to eight trades are normal even for traders with a real edge. A size that cannot survive one is a bet, not a plan.</p>
+<p>A practical rule: risk per trade should be small enough that eight losses in a row still leave the account alive. On a $2,500 drawdown that means roughly $250 to $300 per trade at most, and less if the drawdown trails.</p>
+<h2>Know your odds before you pay the fee</h2>
+<p>Your chance of passing follows from four numbers: win rate, average win, average loss, and how much room you have. If your expected value per trade is positive, more trades move you towards the target on average. If it is zero or negative, every extra trade moves you towards the drawdown, and passing becomes luck. You can check this in a minute with the <a href="/prop-firm-eval-calculator.html">prop firm evaluation calculator</a>, which simulates 10,000 runs with your stats.</p>
+<h2>Trade the plan, not the deadline</h2>
+<p>Time pressure is what breaks most evaluations. On day 20 of 30, still short of the target, traders double their size to "get it done". That is exactly the moment the drawdown takes the account. If your firm has no time limit, use that. If it does, size for the rules anyway. A failed evaluation costs the fee. A blown funded account costs far more.</p>
+<h2>Track the right numbers</h2>
+<p>During an evaluation, the numbers that matter are not just your P&amp;L. Track how many times you broke your own daily limit, how often you traded outside your planned session, and which setups actually pay. Most traders find that one or two habits, such as trading after two losses or trading the first five minutes of the open, account for most of the drawdown they used.</p>
+  <div class="box"><h3>What to take away</h3><ul><li>The drawdown fails accounts; the target only measures them.</li><li>Size so that eight losses in a row still leave the account alive.</li><li>Check your expected value per trade before paying for an evaluation.</li></ul></div>
+  <div class="box warn"><h3>Where it goes wrong</h3><ul><li>Raising size when the deadline gets close.</li><li>Sizing from the profit target instead of the drawdown.</li><li>Judging your odds from a handful of trades.</li></ul></div>
+  <div class="cta"><h3>Your own numbers instead of examples</h3><p>Evidence imports your trades from MT5, cTrader and prop accounts, tracks your drawdown and daily limit live, and shows which setups, hours and habits make or cost you money.</p><a class="btn" href="https://evidencetrading.com/?utm_source=academy&amp;utm_medium=organic&amp;utm_campaign=guide-how-to-pass-a-prop-firm-evaluation">Open the free plan →</a></div>
+  <h2>Quick check</h2>
+  <div class="qa"><div class="q">What should you size an evaluation account from?</div><div class="a">The room before the max drawdown, so that a normal losing streak cannot fail the account.</div></div><div class="qa"><div class="q">What does a negative expected value per trade mean for an evaluation?</div><div class="a">More trades move you towards the drawdown on average, so passing depends on luck.</div></div>
+  <div class="updown"><span><a href="/academy/guides.html">← All guides</a></span><span><a href="/academy/guide-trailing-drawdown-explained.html">Trailing drawdown explained: intraday, end of day and static →</a></span></div>
+</article>
+</div>
+<footer class="site"><div class="in">
+  <span>© Evidence Trading — a trading journal that fills itself.</span>
+  <span><a href="https://evidencetrading.com/">evidencetrading.com</a></span>
+</div></footer>
+</body>
+</html>
